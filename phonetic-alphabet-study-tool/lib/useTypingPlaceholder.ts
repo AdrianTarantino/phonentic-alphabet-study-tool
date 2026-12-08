@@ -8,7 +8,7 @@ import { useCallback, useEffect, useState } from "react";
 export const IDLE_DELAY_MS = 10_000;
 
 /** What the animation types, one entry after another, looping. */
-export const PLACEHOLDER_WORDS = ["ˌɪntərˈnæʃənəl // International", "fəˈnɛtɪks // Phonetics", "ˈælfəbɛt // Alphabet", "ˈtaɪpɪŋ // Typing", "ˈlɪsənɪŋ // Listening"];
+export const PLACEHOLDER_WORDS = ["ˌɪntərˈnæʃənəl // International", "fəˈnɛtɪks // Phonetics", "ˈælfəbɛt // Alphabet", "ˈtaɪpɪŋ // Typing", "ˈlɪsənɪŋ // Listening", "Type IPA using LaTeX or by the table below text"];
 
 /** Time between typed characters, between deleted characters, and the pauses. */
 export const TYPE_MS = 90;
