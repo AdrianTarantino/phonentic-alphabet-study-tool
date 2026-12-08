@@ -4,6 +4,7 @@ import { useRef, useState, type ChangeEvent, type KeyboardEvent } from "react";
 import { IPA_CATEGORIES } from "@/lib/ipa";
 import { finishLatex, latexToIpa } from "@/lib/latex";
 import { speakIpa } from "@/lib/speech";
+import { SymbolCell } from "./SymbolCell";
 
 export default function Home() {
   const [text, setText] = useState("");
@@ -103,15 +104,7 @@ export default function Home() {
         <div role="tabpanel" className="ipa-scroll min-h-0 overflow-y-scroll pr-2">
           <div className="grid grid-cols-4 border-l-2 border-t-2 border-background sm:grid-cols-6 md:grid-cols-8">
             {active.symbols.map((s) => (
-              <button
-                key={s.symbol}
-                onClick={() => insertSymbol(s.symbol)}
-                title={s.latex ? `${s.name} — ${s.latex}` : s.name}
-                aria-label={`Insert ${s.symbol}, ${s.name}`}
-                className="ipa flex h-16 cursor-pointer items-center justify-center border-r-2 border-b-2 border-background text-3xl transition-colors hover:bg-accent focus-visible:bg-accent focus-visible:outline-none sm:text-4xl"
-              >
-                {s.display ?? s.symbol}
-              </button>
+              <SymbolCell key={s.symbol} symbol={s} onInsert={insertSymbol} />
             ))}
           </div>
         </div>

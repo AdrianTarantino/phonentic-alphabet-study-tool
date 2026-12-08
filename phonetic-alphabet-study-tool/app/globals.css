@@ -24,3 +24,18 @@ body {
   scrollbar-color: var(--color-secondary) transparent;
   scrollbar-gutter: stable;
 }
+
+/* Blinking caret shown while a cell types out its LaTeX command. */
+.typing-caret {
+  animation: typing-caret-blink 1s step-end infinite;
+}
+@keyframes typing-caret-blink {
+  50% {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .typing-caret {
+    animation: none;
+  }
+}
