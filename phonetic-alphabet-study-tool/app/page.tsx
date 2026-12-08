@@ -4,6 +4,7 @@ import { useRef, useState, type ChangeEvent, type KeyboardEvent } from "react";
 import { IPA_CATEGORIES } from "@/lib/ipa";
 import { finishLatex, latexToIpa } from "@/lib/latex";
 import { speakIpa } from "@/lib/speech";
+import { useTypingPlaceholder } from "@/lib/useTypingPlaceholder";
 import { SymbolCell } from "./SymbolCell";
 
 export default function Home() {
@@ -11,12 +12,17 @@ export default function Home() {
   const [activeId, setActiveId] = useState(IPA_CATEGORIES[0].id);
   const [status, setStatus] = useState("");
   const inputRef = useRef<HTMLInputElement>(null);
+  const { placeholder, restart: restartPlaceholder } = useTypingPlaceholder(
+    text === "",
+    "Type IPA using LaTeX or by table below",
+  );
 
   const active = IPA_CATEGORIES.find((c) => c.id === activeId) ?? IPA_CATEGORIES[0];
 
   // Sets the value and moves the caret after React has rendered it.
   function setTextAndCaret(value: string, caret: number) {
     setText(value);
+    restartPlaceholder();
     requestAnimationFrame(() => {
       const el = inputRef.current;
       if (!el) return;
@@ -70,7 +76,7 @@ export default function Home() {
         value={text}
         onChange={handleChange}
         onKeyDown={handleKeyDown}
-        placeholder="Type IPA using LaTeX or by table below"
+        placeholder={placeholder}
         aria-label="IPA input. Press Enter to hear it."
         spellCheck={false}
         autoComplete="off"
