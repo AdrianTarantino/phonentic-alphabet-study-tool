@@ -5,10 +5,10 @@ import { useCallback, useEffect, useState } from "react";
 // ---- Settings to experiment with -------------------------------------------
 
 /** How long the input must sit empty before the typing animation starts. */
-export const IDLE_DELAY_MS = 40_000;
+export const IDLE_DELAY_MS = 10_000;
 
 /** What the animation types, one entry after another, looping. */
-export const PLACEHOLDER_WORDS = ["cat /kæt/", "ship /ʃɪp/", "thin /θɪn/", "this /ðɪs/", "sing /sɪŋ/"];
+export const PLACEHOLDER_WORDS = ["ˌɪntərˈnæʃənəl // International", "fəˈnɛtɪks // Phonetics", "ˈælfəbɛt // Alphabet", "ˈtaɪpɪŋ // Typing", "ˈlɪsənɪŋ // Listening"];
 
 /** Time between typed characters, between deleted characters, and the pauses. */
 export const TYPE_MS = 90;

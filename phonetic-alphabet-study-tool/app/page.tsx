@@ -14,7 +14,7 @@ export default function Home() {
   const inputRef = useRef<HTMLInputElement>(null);
   const { placeholder, restart: restartPlaceholder } = useTypingPlaceholder(
     text === "",
-    "Type IPA using LaTeX or by table below",
+    "Type IPA using LaTeX or by the table below",
   );
 
   const active = IPA_CATEGORIES.find((c) => c.id === activeId) ?? IPA_CATEGORIES[0];
@@ -68,7 +68,7 @@ export default function Home() {
   return (
     <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col px-4 py-10 sm:px-8">
       <h1 className="text-center text-4xl font-medium text-text sm:text-5xl">
-        Phonetic Alphabet Study Tool
+        International Phonetic Alphabet Study Tool
       </h1>
 
       <input
