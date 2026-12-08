@@ -4,7 +4,7 @@
 
 A web app for studying the International Phonetic Alphabet (IPA). Type a transcription with LaTeX commands from the [`tipa`](https://ctan.org/pkg/tipa) package (e.g. `\textesh` → ʃ), or click symbols in a tabbed table of vowels, pulmonic consonants, non-pulmonic consonants, affricates and other marks. Press Enter to hear the transcription spoken by the [eSpeak NG](https://github.com/espeak-ng/espeak-ng) speech synthesizer, which runs in the browser.
 
-The app is a static [Next.js](https://nextjs.org) site, published to GitHub Pages.
+Try out the app here: [Link](https://adriantarantino.github.io/phonentic-alphabet-study-tool/)!
 
 ## Lookup tables
 
