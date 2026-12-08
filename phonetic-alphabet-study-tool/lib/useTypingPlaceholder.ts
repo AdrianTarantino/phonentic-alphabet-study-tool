@@ -20,8 +20,9 @@ export const GAP_MS = 400; // pause after deleting, before the next word
 
 /**
  * The input's placeholder. Shows `fallback` until the input has been empty for
- * IDLE_DELAY_MS, then types and deletes PLACEHOLDER_WORDS in turn. Call
- * `restart` whenever the text changes; the wait starts again.
+ * IDLE_DELAY_MS, then deletes `fallback` character by character and types and
+ * deletes PLACEHOLDER_WORDS in turn. Call `restart` whenever the text changes;
+ * the wait starts again.
  */
 export function useTypingPlaceholder(empty: boolean, fallback: string) {
   const [shown, setShown] = useState<string | null>(null);
@@ -36,15 +37,17 @@ export function useTypingPlaceholder(empty: boolean, fallback: string) {
     if (!empty || PLACEHOLDER_WORDS.length === 0) return;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let timer: ReturnType<typeof setTimeout>;
-    let word = 0;
-    let chars = 0;
-    let deleting = false;
+    // word -1 is the fallback text: the animation opens by deleting it, so
+    // the switch from the fallback to the typed words is seamless.
+    let word = reduce ? 0 : -1;
+    let text = reduce ? [...PLACEHOLDER_WORDS[0]] : [...fallback]; // split by code point
+    let chars = text.length;
+    let deleting = !reduce;
 
     function step() {
-      const text = [...PLACEHOLDER_WORDS[word]]; // split by code point
       if (reduce) {
         // No typing: show each whole word in turn.
-        setShown(text.join(""));
+        setShown(PLACEHOLDER_WORDS[word]);
         word = (word + 1) % PLACEHOLDER_WORDS.length;
         timer = setTimeout(step, HOLD_MS + GAP_MS);
         return;
@@ -57,6 +60,7 @@ export function useTypingPlaceholder(empty: boolean, fallback: string) {
       } else if (deleting && chars === 0) {
         deleting = false;
         word = (word + 1) % PLACEHOLDER_WORDS.length;
+        text = [...PLACEHOLDER_WORDS[word]];
         timer = setTimeout(step, GAP_MS);
       } else {
         timer = setTimeout(step, deleting ? DELETE_MS : TYPE_MS);
@@ -65,7 +69,7 @@ export function useTypingPlaceholder(empty: boolean, fallback: string) {
 
     timer = setTimeout(step, IDLE_DELAY_MS);
     return () => clearTimeout(timer);
-  }, [empty, nonce]);
+  }, [empty, nonce, fallback]);
 
   return { placeholder: empty && shown !== null ? shown : fallback, restart };
 }
