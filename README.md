@@ -8,7 +8,7 @@ Try out the app here: [Link](https://adriantarantino.github.io/phonentic-alphabe
 
 ## Lookup tables
 
-Each IPA symbol the app offers, with the LaTeX command that types it. These tables are the data in `phonetic-alphabet-study-tool/lib/ipa.ts`; hovering a cell in the app shows the same command.
+Each IPA symbol the app offers, with the LaTeX command that types it. These tables are the data in `phonetic-alphabet-study-tool/lib/ipa.ts`; hovering a cell in the app types out the same command in the cell.
 
 - **type `x`**: a plain ASCII character, typed as itself.
 - **—**: no command in this app; pick the symbol from the table. For an ejective, type the letter, then pick ʼ. For an affricate without a command, type the two parts and pick the tie bar from the **Other** tab between them (or pick the affricate itself).
@@ -185,6 +185,8 @@ The app lives in `phonetic-alphabet-study-tool/`. It is a single client-side pag
 | `lib/ipa.ts` | The symbol data: each category (one tab) with each symbol's name, `tipa` command and, where needed, a display form (the tie bar is shown as ◌͡◌). Affricates are built from their two parts joined by U+0361 COMBINING DOUBLE INVERTED BREVE. |
 | `lib/latex.ts` | Converts LaTeX to IPA. The command table is built from `lib/ipa.ts`, plus the Greek aliases. `latexToIpa` follows LaTeX's rules for where a command name ends and leaves a command at the very end alone, since it may still be being typed; `finishLatex` also converts that last one. `\t{ab}` adds a tie bar and `\c{c}` gives ç. |
 | `app/page.tsx` | The page: the input, the tabs and the symbol grid. Each change is converted on both sides of the caret so the caret stays in place. Clicking a symbol inserts it at the caret. Enter finishes any pending command and plays the text. |
+| `app/SymbolCell.tsx` | One cell of the symbol grid. While the pointer is over it, or it has keyboard focus, it types out the symbol's LaTeX command one character at a time (every 40 ms) with a blinking caret; with the system's reduced-motion setting on, the command appears at once. Symbols with no command keep showing the symbol. |
+| `lib/useTypingPlaceholder.ts` | The input's placeholder. After the input has sat empty for `IDLE_DELAY_MS` (40 s), it types and deletes each entry of `PLACEHOLDER_WORDS` in turn, looping, until something is typed; then the wait starts again. The delay, the word list and the typing, deleting and pause speeds are constants at the top of the file. With reduced motion on, whole words are shown in turn. |
 | `lib/speech.ts` | Speaks IPA with eSpeak NG (see below). |
 | `app/layout.tsx`, `app/globals.css` | Fonts and colours. The site font is [Roboto Slab](https://fonts.google.com/specimen/Roboto+Slab); IPA symbols it lacks, including the tie bar, fall back to a subset of Noto Serif kept in `app/fonts/noto-serif-ipa.woff2` (SIL Open Font License, `app/fonts/OFL.txt`). |
 

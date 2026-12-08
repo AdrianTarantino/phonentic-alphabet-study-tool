@@ -4,18 +4,25 @@ import { useRef, useState, type ChangeEvent, type KeyboardEvent } from "react";
 import { IPA_CATEGORIES } from "@/lib/ipa";
 import { finishLatex, latexToIpa } from "@/lib/latex";
 import { speakIpa } from "@/lib/speech";
+import { useTypingPlaceholder } from "@/lib/useTypingPlaceholder";
+import { SymbolCell } from "./SymbolCell";
 
 export default function Home() {
   const [text, setText] = useState("");
   const [activeId, setActiveId] = useState(IPA_CATEGORIES[0].id);
   const [status, setStatus] = useState("");
   const inputRef = useRef<HTMLInputElement>(null);
+  const { placeholder, restart: restartPlaceholder } = useTypingPlaceholder(
+    text === "",
+    "Type IPA using LaTeX or by table below",
+  );
 
   const active = IPA_CATEGORIES.find((c) => c.id === activeId) ?? IPA_CATEGORIES[0];
 
   // Sets the value and moves the caret after React has rendered it.
   function setTextAndCaret(value: string, caret: number) {
     setText(value);
+    restartPlaceholder();
     requestAnimationFrame(() => {
       const el = inputRef.current;
       if (!el) return;
@@ -69,7 +76,7 @@ export default function Home() {
         value={text}
         onChange={handleChange}
         onKeyDown={handleKeyDown}
-        placeholder="Type IPA using LaTeX or by table below"
+        placeholder={placeholder}
         aria-label="IPA input. Press Enter to hear it."
         spellCheck={false}
         autoComplete="off"
@@ -103,15 +110,7 @@ export default function Home() {
         <div role="tabpanel" className="ipa-scroll min-h-0 overflow-y-scroll pr-2">
           <div className="grid grid-cols-4 border-l-2 border-t-2 border-background sm:grid-cols-6 md:grid-cols-8">
             {active.symbols.map((s) => (
-              <button
-                key={s.symbol}
-                onClick={() => insertSymbol(s.symbol)}
-                title={s.latex ? `${s.name} — ${s.latex}` : s.name}
-                aria-label={`Insert ${s.symbol}, ${s.name}`}
-                className="ipa flex h-16 cursor-pointer items-center justify-center border-r-2 border-b-2 border-background text-3xl transition-colors hover:bg-accent focus-visible:bg-accent focus-visible:outline-none sm:text-4xl"
-              >
-                {s.display ?? s.symbol}
-              </button>
+              <SymbolCell key={s.symbol} symbol={s} onInsert={insertSymbol} />
             ))}
           </div>
         </div>
